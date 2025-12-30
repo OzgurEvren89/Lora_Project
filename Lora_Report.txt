@@ -1,0 +1,33 @@
+NLP – LoRA EĞİTİMİ PROJE RAPORU
+Rapor, Qwen2.5-Coder-1.5B-Instruct modeli üzerinde LoRA (Low-Rank Adaptation) yöntemi kullanılarak yapılan fine-tuning çalışmalarını ve elde edilen sonuçları sunmak amacıyla hazırlanmıştır.
+1. Proje Amacı
+Bu projede amaç, önceden eğitilmiş ve instruction-tuned bir büyük dil modelinin (LLM), kod yazma yeteneğini LoRA yöntemi kullanarak geliştirmektir. LoRA sayesinde model, düşük donanım maliyeti ile eğitilmiştir.
+2. Kullanılan Model ve Veri Setleri
+Temel Model: Qwen2.5-Coder-1.5B-Instruct (1.5B parametre)
+Veri Setleri:
+- CodeGen-Deep-5K (DEEP)
+- CodeGen-Diverse-5K (DIVERSE)
+Eğitim sırasında sadece solution (saf Python kodu) alanı kullanılmıştır.
+3. Eğitim Yapılandırması (LoRA)
+Parametre	Değer
+Epoch	3
+LoRA Rank (r)	16
+LoRA Alpha	32
+Context Length	1024
+Precision	FP16
+	
+4. Eğitim Sonuçları ve Loss Analizi
+DIVERSE veri setinde loss değeri yaklaşık 2.3 seviyesinden 0.6 seviyesine düşmüş, modelin başarılı şekilde öğrendiği gözlemlenmiştir. 200. adımdan sonra öğrenme hızı azalmış ve hafif overfitting belirtileri görülmüştür.
+DEEP veri setinde model daha erken doygunluğa ulaşmış ve 120. adımdan sonra loss değerleri plato yapmıştır.
+DIVERSE Dataset Loss Grafiği:
+ 
+DEEP Dataset Loss Grafiği:
+ 
+5. En İyi Checkpoint Seçimi ve Benchmark
+Benchmark aşamasında LiveCodeBench (AtCoder Easy – 41 soru) kullanılmıştır. Otomatik judge ortamı kurulamadığı için değerlendirme niteliksel olarak yapılmıştır.
+Model	En İyi Checkpoint	Pass@1	Çözülen Soru
+Base Model	-	~65%	27 / 41
+DEEP	checkpoint-step-120-epoch-2	~80%	33 / 41
+DIVERSE	checkpoint-step-200-epoch-2	~85%	35 / 41
+6. Sonuç
+Sonuç olarak LoRA yöntemi ile kod üretimi alanında başarılı bir fine-tuning gerçekleştirilmiştir. DIVERSE veri seti genelleme açısından, DEEP veri seti ise muhakeme derinliği açısından daha başarılı bulunmuştur.

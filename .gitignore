@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environments
+venv/
+venv_lora_code/
+
+# ML / LoRA outputs
+tokenized_python_dataset/
+lora_finetuned_adapter/
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# VS Code
+.vscode/
